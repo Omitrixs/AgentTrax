@@ -92,3 +92,30 @@ These documents define the intended plan and engineering constraints:
 - Secrets must not be logged.
 
 The documentation describes intended behavior. It does not prove that a feature has been implemented. Keep `progress-tracker.md` aligned with the actual repository and test results.
+
+## Run the Local HTTP API
+
+Start the simulator-only API from the repository root:
+
+```powershell
+python -m uvicorn agenttrax.api.app:app --reload --host 127.0.0.1 --port 8000
+```
+
+The API is available locally at:
+
+- Swagger UI: http://127.0.0.1:8000/docs
+- OpenAPI schema: http://127.0.0.1:8000/openapi.json
+
+Use 127.0.0.1 as the host. Do not bind this development API to
+0.0.0.0 or expose it to an external network.
+
+The API currently supports the order_refund_support_v1 simulator
+scenario. Run sessions and their state are held in memory. They are
+not persisted and are lost when the server process stops.
+
+This is a local development and demonstration interface, not a
+production deployment. It does not provide authentication, durable
+storage, multi-user isolation, or real-world tool integrations.
+It must not be exposed as a production or public service.
+
+Stop the local server with Ctrl+C.
