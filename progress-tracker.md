@@ -8,11 +8,11 @@ Update this file whenever the active feature, implementation status, or an archi
 
 ## Current Goal
 
-- AT-09: End-to-end showcase scenario completed and verified.
-- Demonstrate blocked, approval-required, and successful actions.
-- Preserve independent action and task verification.
-- Record the actual lifecycle through the AT-08 trace recorder.
-- Validate complete, ordered, correctly correlated lifecycle traces, including detection of missing and duplicate events.
+- AT-10: HTTP API implementation and end-to-end integration validation completed.
+- Verify the complete run, approval, status, and trace workflow through HTTP.
+- Preserve the deterministic simulator and independent verification behavior.
+- Full project test suite: 633 passed.
+- AT-11: Showcase UI is the next planned feature.
 
 ## Project status
 
@@ -26,7 +26,7 @@ AT-08 trace recorder has been implemented and verified. It records correlated li
 
 AT-09 end-to-end showcase has been implemented and passed final verification. The CLI demonstrates blocked execution, approval-gated execution, successful verified actions, separate task verification, and deterministic semantic replay. Trace validation checks exact lifecycle ordering, event uniqueness, task association, and verification scope.
 
-The full project test suite currently passes with 563 tests. Project-wide Ruff checks, Git diff checks, and the showcase execution all pass.
+The AT-10 FastAPI HTTP layer has been implemented and validated through end-to-end HTTP integration tests. The complete project test suite passes with 633 tests. Project-wide Ruff checks, dependency validation, Git whitespace checks, and the deterministic showcase regression all pass.
 
 ## Feature status
 
@@ -42,7 +42,7 @@ The full project test suite currently passes with 563 tests. Project-wide Ruff c
 | AT-07 Independent verifier | Completed | Action-level transition verification and task-level objective verification; no-change cannot count as task success; full suite: 514 passed; Ruff and diff checks clean; specification: `docs/AT-07-independent-verifier-spec.md` |
 | AT-08 Trace recorder | Completed | In-memory recorder captures correlated proposal, policy, approval, execution, and verification events; deterministic sequencing, immutable event snapshots, and sensitive-value sanitization implemented; full suite at AT-08 completion: 551 passed; Ruff and diff checks passed |
 | AT-09 End-to-end showcase scenario | Completed | `python -m agenttrax.showcase`; 12 acceptance tests; full suite: 563 passed; project-wide Ruff passed; `git diff --check` passed; showcase result PASS; exact lifecycle ordering, duplicate-event rejection, task association, and verification-scope checks covered |
-| AT-10 API layer | Deferred | Reconsider FastAPI after the CLI workflow is proven |
+| AT-10 API layer | Completed | FastAPI HTTP API; run creation, approval, status, and trace endpoints; 67 API tests pass; end-to-end HTTP workflow verified; full suite: 633 passed; Ruff, dependency, and Git whitespace checks pass |
 | AT-11 Showcase UI | Not started | Focused dashboard for scenario control and trace inspection |
 | AT-12 Model adapter | Deferred | Optional real model integration; deterministic mock agent remains a proposed architectural decision |
 | AT-13 Evaluation suite | Not started | Fixed scenarios and measurable evaluation metrics |
@@ -50,7 +50,7 @@ The full project test suite currently passes with 563 tests. Project-wide Ruff c
 
 ## In Progress
 
-- None. AT-09 is complete.
+- None. AT-10 is complete.
 
 ## Completed
 
@@ -175,21 +175,35 @@ The full project test suite currently passes with 563 tests. Project-wide Ruff c
   - Trace events recorded: 22.
   - Specification: `docs/AT-09-showcase-spec.md`.
 
+- AT-10: HTTP API layer implemented and verified.
+  - Added the FastAPI application, API routes, request/response schemas, error handling, and run session management.
+  - Implemented run creation, approval decisions, run status retrieval, and trace retrieval endpoints.
+  - Preserved simulator-only execution and the existing policy, approval, execution, and independent verification boundaries.
+  - Added HTTP integration tests covering application behavior, schemas, errors, sessions, read routes, and approval routes.
+  - Added an end-to-end HTTP test covering run creation, blocked execution, pending approval, approval, completed status, full trace retrieval, and final simulator state.
+  - API tests: 67 passed.
+  - Full project test suite: 633 passed.
+  - Project-wide Ruff: all checks passed.
+  - Dependency validation: no broken requirements.
+  - `git diff --check`: clean.
+  - CLI regression: `SHOWCASE RESULT: PASS`; 22 trace events recorded.
+  - Specification: `docs/AT-10-api-layer-spec.md`.
+  - Implementation: `agenttrax/api/`.
+  - Tests: `tests/api/`.
+
 ## Deferred requirements
 
 - AT-02 / AT-07: Resolved in AT-07. `TaskVerificationResult` only permits `OUTCOME_MATCHES_EXPECTED` for verified task success; action-level `NO_CHANGE_CONFIRMED` cannot count as goal completion.
-- AT-10: API layer remains deferred until the core CLI workflow is proven.
+
 - AT-12: Real model integration remains optional and deferred.
 
 ## Next Up
 
-AT-09 is complete. The next eligible features are:
+AT-10 is complete. The next planned feature is:
 
-- AT-10: API layer (currently deferred; reconsider only if an HTTP boundary is needed).
-- AT-12: Optional model adapter.
-- AT-13: Evaluation suite.
+- AT-11: Showcase UI — focused dashboard for scenario control and trace inspection.
 
-Select and approve the next feature before implementation. Follow the feature registry for dependencies and acceptance criteria. Do not skip feature boundaries.
+Keep the official feature sequence and dependencies unchanged. Select and approve the AT-11 scope before implementation. Follow the feature registry for dependencies and acceptance criteria. Do not skip feature boundaries.
 
 ## Open Questions
 
